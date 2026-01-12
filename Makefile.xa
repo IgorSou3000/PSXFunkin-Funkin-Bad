@@ -1,0 +1,13 @@
+all: \
+  iso/music/menu.xa \
+  iso/songs/week1a.xa \
+
+# XA converts
+iso/%.xa: iso/%.ogg
+	tools/psxavenc/psxavenc -f 37800 -t xa -b 4 -c 2 -F 1 -C 0 $< $@
+iso/%.xa:
+	tools/xainterleave/xainterleave $@
+
+# XA interleaves
+iso/music/menu.xa: iso/music/FreakyMenu/FreakyMenu.xa iso/music/Gameover/Gameover.xa
+iso/songs/week1a.xa: iso/songs/Meth/Inst.xa iso/songs/Meth/Voices.xa

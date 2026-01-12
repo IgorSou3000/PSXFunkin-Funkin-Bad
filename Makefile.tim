@@ -1,0 +1,40 @@
+all: \
+	iso/menu/menu.arc \
+	iso/menu/loading.tim \
+	iso/font/boldfont.tim \
+	iso/font/arial.tim \
+	iso/hud/hud0.tim \
+	iso/hud/hud1.tim \
+	iso/hud/hud0weeb.tim \
+	iso/characters/boyfriend/main.arc \
+	iso/characters/boyfriend_dead/dead.arc \
+	iso/characters/walter/body.tim \
+	iso/characters/walter/mouth.tim \
+	iso/characters/jesse/main.arc \
+	iso/gf/main.arc \
+	iso/gf/tut.arc \
+	iso/gf/speaker.tim \
+	iso/stages/desert/back.arc
+
+iso/%.tim: iso/%.png
+	tools/funkintimconv/funkintimconv $@ $<
+
+iso/%.arc:
+	tools/funkinarcpak/funkinarcpak $@ $^
+
+# Menu
+iso/menu/menu.arc: iso/menu/back.tim iso/menu/ng.tim iso/menu/story.tim iso/menu/title.tim iso/menu/walter.tim
+
+# BF
+iso/characters/boyfriend/main.arc: iso/characters/boyfriend/bf0.tim iso/characters/boyfriend/bf1.tim iso/characters/boyfriend/bf2.tim iso/characters/boyfriend/bf3.tim iso/characters/boyfriend_dead/dead0.tim
+iso/characters/boyfriend_dead/dead.arc: iso/characters/boyfriend_dead/dead1.tim iso/characters/boyfriend_dead/dead2.tim iso/characters/boyfriend_dead/retry.tim
+
+# Jesse Pinkman
+iso/characters/jesse/main.arc: iso/characters/jesse/idle0.tim iso/characters/jesse/idle1.tim iso/characters/jesse/left.tim iso/characters/jesse/down.tim iso/characters/jesse/up.tim iso/characters/jesse/right.tim
+
+# GF
+iso/gf/main.arc: iso/gf/gf0.tim iso/gf/gf1.tim iso/gf/gf2.tim
+iso/gf/tut.arc: iso/gf/tut0.tim iso/gf/tut1.tim
+
+# Desert
+iso/stages/desert/back.arc: iso/stages/desert/back0.tim iso/stages/desert/back1.tim iso/stages/desert/clouds.tim iso/stages/desert/smoke.tim
